@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Learning Hub - IIT & Engineering Excellence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <div class="theme-toggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <!-- Navigation (Sticky) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i> SLH
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#cse">CSE</a></li>
+                <li><a href="#civil">Civil</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="search-nav">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="Search 100+ topics...">
+            </div>
+            <div class="hamburger">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section (Full Screen) -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="quote-slider">
+                <div class="quote active">"Engineering is the art of directing the sources of power to practical purposes." <span>- IIT Delhi</span></div>
+                <div class="quote">"Success is where preparation & opportunity meet." <span>- Bobby Unser</span></div>
+            </div>
+            <h1>Master <span class="gradient-text">Engineering</span> Excellence</h1>
+            <p class="hero-subtitle">IIT Faculty • NPTEL Lectures • 100+ Topics • PYQs Solved • Live Projects</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <h3>5K+</h3>
+                    <p>Students</p>
+                </div>
+                <div class="stat">
+                    <h3>120+</h3>
+                    <p>Topics</p>
+                </div>
+                <div class="stat">
+                    <h3>4.9⭐</h3>
+                    <p>Rating</p>
+                </div>
+            </div>
+            <button class="cta-button primary" onclick="scrollToCourses()">
+                <i class="fas fa-rocket"></i> Explore 120+ Topics Now
+            </button>
+            <button class="cta-button secondary">Watch Demo Video</button>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- 2. Quick Search -->
+    <section class="search-section">
+        <div class="container">
+            <h2>🔍 Find Your Topic Instantly</h2>
+            <div class="search-box-large">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="ex: 'Chain Surveying IIT', 'Neural Networks NPTEL', 'RCC Design'...">
+                <button>Search</button>
+            </div>
+            <div class="popular-searches">
+                <span>Chain Surveying</span>
+                <span>Deep Learning</span>
+                <span>Beam Design</span>
+                <span>DSA</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Featured Courses (4 Cards) -->
+    <section id="courses" class="featured-courses">
+        <div class="container">
+            <h2>🏆 Top Engineering Disciplines</h2>
+            <div class="course-grid">
+                <div class="course-card featured" data-branch="cse" onclick="showTopics('cse')">
+                    <div class="card-badge">Most Popular</div>
+                    <div class="card-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Computer Science</h3>
+                    <div class="topics-preview">
+                        <span>Neural Networks</span>
+                        <span>DSA</span>
+                        <span>Web Dev</span>
+                    </div>
+                    <div class="stats">
+                        <span>35 Topics</span>
+                        <span>4.9⭐</span>
+                        <span>2.5K Students</span>
+                    </div>
+                </div>
+                <div class="course-card featured" data-branch="civil" onclick="showTopics('civil')">
+                    <div class="card-icon"><i class="fas fa-drafting-compass"></i></div>
+                    <h3>Civil Engineering</h3>
+                    <div class="topics-preview">
+                        <span>Chain Surveying</span>
+                        <span>RCC Design</span>
+                        <span>SOM</span>
+                    </div>
+                    <div class="stats">
+                        <span>28 Topics</span>
+                        <span>4.8⭐</span>
+                        <span>1.8K Students</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. CSE Topics Section (Detailed + Long) -->
+    <section id="cse" class="topics-section full">
+        <div class="container">
+            <h2><i class="fas fa-laptop-code"></i> Computer Science & Engineering</h2>
+            <div class="topics-grid" id="cseTopics">
+                <!-- 15+ CSE Topics will load here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Civil Topics Section (Detailed + Long) -->
+    <section id="civil" class="topics-section full">
+        <div class="container">
+            <h2><i class="fas fa-drafting-compass"></i> Civil Engineering</h2>
+            <div class="topics-grid" id="civilTopics">
+                <!-- 20+ Civil Topics will load here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Detailed Topics Modal (Hidden Initially) -->
+    <section id="topicsSection" class="topics-section modal hidden">
+        <div class="container">
+            <button class="back-btn" onclick="showCourses()">
+                <i class="fas fa-arrow-left"></i> Back to Disciplines
+            </button>
+            <h2 id="topicsTitle">Loading Topics...</h2>
+            <div id="topicsContainer" class="topics-grid">
+                <!-- Dynamic topics with Read More -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>🚀 Why 5K+ Students Trust Us</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-video"></i>
+                    <h3>IIT Faculty Videos</h3>
+                    <p>NPTEL lectures by IIT professors</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-file-pdf"></i>
+                    <h3>Handwritten Notes</h3>
+                    <p>Topic-wise notes + solved PYQs</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-play-circle"></i>
+                    <h3>Complete Playlists</h3>
+                    <p>8-12 video series per topic</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-search"></i>
+                    <h3>Smart Search</h3>
+                    <p>Find any topic instantly</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>What Students Say</h2>
+            <div class="testimonial-slider">
+                <div class="testimonial">
+                    <p>"Chain Surveying notes saved my semester!"</p>
+                    <div>- Ravi, Civil 2nd Year</div>
+                </div>
+                <div class="testimonial">
+                    <p>"NPTEL videos + notes = perfect combo"</p>
+                    <div>- Priya, CSE 3rd Year</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Master Engineering?</h2>
+            <button class="cta-button huge">Join 5K+ Students Now</button>
+        </div>
+    </section>
+
+    <!-- 10. Footer (Professional) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Student Learning Hub</h3>
+                    <p>IIT-Level Engineering Content</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#cse">CSE</a>
+                    <a href="#civil">Civil</a>
+                    <a href="#courses">Courses</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>support@studentlearninghub.in</p>
+                    <div class="social-icons">
+                        <i class="fab fa-youtube"></i>
+                        <i class="fab fa-linkedin"></i>
+                        <i class="fab fa-github"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Student Learning Hub. All rights reserved | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
